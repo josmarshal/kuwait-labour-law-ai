@@ -15,7 +15,9 @@ services:
           name: kuwait-labour-law-redis
           property: connectionString
       - key: POSTGRES_URL
-        sync: false
+        fromDatabase:
+          name: kuwait-labour-law-db
+          property: connectionString
       - key: QDRANT_URL
         sync: false
       - key: QDRANT_API_KEY
@@ -27,3 +29,7 @@ services:
     name: kuwait-labour-law-redis
     plan: free
     ipAllowList: [] # only allow internal connections
+
+databases:
+  - name: kuwait-labour-law-db
+    plan: free
