@@ -2,6 +2,7 @@ services:
   - type: web
     name: kuwait-labour-law-backend
     env: python
+    plan: free
     rootDir: backend
     buildCommand: "pip install -r requirements.txt"
     startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
@@ -24,4 +25,5 @@ services:
 
   - type: redis
     name: kuwait-labour-law-redis
+    plan: free
     ipAllowList: [] # only allow internal connections
