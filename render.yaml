@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: kuwait-labour-law-backend
+    env: python
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: kuwait-labour-law-redis
+          property: connectionString
+      - key: POSTGRES_URL
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: redis
+    name: kuwait-labour-law-redis
+    ipAllowList: [] # only allow internal connections
